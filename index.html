@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jockey Impact</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #020617;
+    color: white;
+}
+
+#progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: #22c55e;
+    width: 0%;
+    z-index: 999;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+}
+
+nav h2 {
+    color: #22c55e;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    animation: fadeIn 1s ease;
+}
+
+.hero h1 {
+    font-size: 45px;
+    background: linear-gradient(to right, #38bdf8, #22c55e);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    margin-top: 10px;
+    opacity: 0.8;
+}
+
+/* STATS */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 30px;
+}
+
+/* CARD */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background: rgba(255,255,255,0.05);
+    margin: 15px;
+    padding: 20px;
+    border-radius: 12px;
+    width: 250px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 15px #22c55e;
+}
+
+/* FORM */
+.form {
+    max-width: 420px;
+    margin: auto;
+    padding: 30px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255,255,255,0.05);
+    color: white;
+}
+
+/* SELECT DARK */
+.input-group select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg fill='white' height='20' viewBox='0 0 24 24' width='20'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+}
+
+.input-group select option {
+    background: #020617;
+    color: white;
+}
+
+/* INFO */
+#infoLayanan {
+    margin-top: 10px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.highlight {
+    color: #22c55e;
+    font-weight: bold;
+}
+
+/* BUTTON */
+button {
+    padding: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    background: #22c55e;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #16a34a;
+}
+
+/* LOADING */
+.loading {
+    display: none;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* TESTI */
+.testi {
+    padding: 40px;
+    text-align: center;
+}
+
+.testi-box {
+    background: rgba(255,255,255,0.05);
+    margin: 10px;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+/* FLOAT WA */
+.wa-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #22c55e;
+    padding: 15px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+    <h2>Jockey Impact</h2>
+</nav>
+
+<section class="hero">
+    <h1>Jasa Joki Genshin Impact</h1>
+    <p>by: Jockey Impact • Trusted sejak 2026</p>
+</section>
+
+<section class="stats">
+    <div>500+ Order</div>
+    <div>100% Aman</div>
+    <div>24 Jam</div>
+</section>
+
+<section class="cards">
+    <div class="card">Daily - Rp5K</div>
+    <div class="card">Abyss - Rp50K</div>
+    <div class="card">Farming - Rp20K</div>
+</section>
+
+<section class="form">
+    <h2>Order</h2>
+
+    <div class="input-group">
+        <label>Nama</label>
+        <input id="nama">
+    </div>
+
+    <div class="input-group">
+        <label>UID</label>
+        <input id="uid">
+    </div>
+
+    <div class="input-group">
+        <label>Layanan</label>
+        <select id="layanan">
+            <option value="">Pilih</option>
+            <option>Daily</option>
+            <option>Abyss</option>
+            <option>Farming</option>
+        </select>
+    </div>
+
+    <div id="infoLayanan"></div>
+
+    <button onclick="order()">Order Sekarang</button>
+
+    <div class="loading" id="loading">⏳ Mengirim...</div>
+</section>
+
+<section class="testi">
+    <h2>Testimoni</h2>
+    <div class="testi-box">"Cepat dan aman!" ⭐⭐⭐⭐⭐</div>
+    <div class="testi-box">"Trusted banget!" ⭐⭐⭐⭐⭐</div>
+</section>
+
+<div class="wa-float" onclick="wa()">💬</div>
+
+<script>
+const dataLayanan = {
+    "Daily": { harga: "Rp5.000", deskripsi: "Daily commission + resin" },
+    "Abyss": { harga: "Rp50.000", deskripsi: "Full clear Spiral Abyss" },
+    "Farming": { harga: "Rp20.000", deskripsi: "Material & boss farming" }
+};
+
+window.onscroll = function() {
+    let winScroll = document.documentElement.scrollTop;
+    let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    document.getElementById("progress").style.width = (winScroll / height) * 100 + "%";
+};
+
+document.getElementById("layanan").addEventListener("change", function() {
+    let value = this.value;
+    let info = document.getElementById("infoLayanan");
+
+    if (dataLayanan[value]) {
+        info.innerHTML = `
+            <span class="highlight">${value}</span><br>
+            Harga: ${dataLayanan[value].harga}<br>
+            ${dataLayanan[value].deskripsi}
+        `;
+    } else {
+        info.innerHTML = "";
+    }
+});
+
+function order() {
+    let nama = document.getElementById("nama").value;
+    let uid = document.getElementById("uid").value;
+    let layanan = document.getElementById("layanan").value;
+
+    if (!nama || !uid || !layanan) {
+        alert("Isi semua data!");
+        return;
+    }
+
+    document.getElementById("loading").style.display = "block";
+
+    let harga = dataLayanan[layanan].harga;
+
+    let pesan = `ORDER JOCKEY IMPACT%0A%0ANama: ${nama}%0AUID: ${uid}%0ALayanan: ${layanan}%0AHarga: ${harga}`;
+
+    setTimeout(() => {
+        window.location.href = "https://wa.me/6281553473451?text=" + pesan;
+    }, 1000);
+}
+
+function wa() {
+    window.location.href = "https://wa.me/6281553473451";
+}
+</script>
+
+</body>
+</html>
